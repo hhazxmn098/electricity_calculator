@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>حاسبة فاتورة الكهرباء السعودية</title>
+<style>
+  body { font-family: Arial, sans-serif; direction: rtl; padding: 20px; max-width: 400px; margin: auto; background: #f0f0f0; }
+  h1 { text-align: center; }
+  label, input, button { display: block; width: 100%; margin-top: 15px; font-size: 1.1em; }
+  input { padding: 8px; }
+  button { padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  .result { margin-top: 20px; background: white; padding: 15px; border-radius: 5px; font-size: 1.2em; }
+</style>
+</head>
+<body>
+
+<h1>حاسبة فاتورة الكهرباء السعودية</h1>
+
+<label for="kwh">أدخل الاستهلاك بالكيلوواط ساعة (kWh):</label>
+<input type="number" id="kwh" min="0" placeholder="مثلاً: 3395" />
+
+<button onclick="calculateBill()">احسب الفاتورة</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculateBill() {
+  const kwh = parseFloat(document.getElementById('kwh').value);
+  if (isNaN(kwh) || kwh < 0) {
+    alert('يرجى إدخال رقم صحيح للاستهلاك.');
+    return;
+  }
+  const rate = 0.18; // ريال لكل kWh (سكني)
+  const serviceFee = 10; // رسم خدمة ثابت (ريال)
+  const vatRate = 0.15; // ضريبة القيمة المضافة 15%
+
+  // حساب تكلفة الاستهلاك
+  const energyCost = kwh * rate;
+
+  // حساب الضريبة على (الاستهلاك + رسم الخدمة)
+  const vat = (energyCost + serviceFee) * vatRate;
+
+  // المجموع النهائي
+  const total = energyCost + serviceFee + vat;
+
+  // عرض النتائج
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = `
+    <p>قيمة الاستهلاك: <b>${energyCost.toFixed(2)} ريال</b></p>
+    <p>رسم الخدمة الثابت: <b>${serviceFee.toFixed(2)} ريال</b></p>
+    <p>الضريبة (15%): <b>${vat.toFixed(2)} ريال</b></p>
+    <hr />
+    <p><b>الإجمالي المتوقع: ${total.toFixed(2)} ريال سعودي</b></p>
+  `;
+}
+</script>
+
+</body>
+</html>
